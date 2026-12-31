@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1,000-Year Dual-Earth Simulation — Planet(Human) vs. Planet(AI)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f8fafc, #0b1120);
+      --card: light-dark(#ffffff, #111827);
+      --fg: light-dark(#0f172a, #f1f5f9);
+      --muted: light-dark(#475569, #94a3b8);
+      --border: light-dark(#e2e8f0, #1e293b);
+      --human: light-dark(#2563eb, #60a5fa);
+      --ai: light-dark(#0d9488, #2dd4bf);
+      --accent: light-dark(#1d4ed8, #3b82f6);
+      --accent-fg: #ffffff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 72ch;
+      font-size: 0.98rem;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .dot {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .h-color { color: var(--human); }
+    .a-color { color: var(--ai); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.5rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--fg);
+      background: transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--human);
+      outline-offset: 2px;
+    }
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      overflow-x: auto;
+      margin-bottom: 2rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 0.7rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    footer a { color: var(--human); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Hybrid System Dynamics &middot; 12-Bloc ABM &middot; LHS Monte Carlo (N = 1,000/planet) &middot; Sobol GSA</div>
+      <h1>1,000-Year Dual-Earth Simulation</h1>
+      <p class="subtitle">
+        Two strictly separate, unmixed copies of Earth initialized identically from verified 2025–2026 global energy, critical mineral, climate, and biosphere data—tested under a closed thermodynamic box (Experiment 1) and an open solar-system economy (Experiment 2).
+      </p>
+      <div class="legend">
+        <span class="chip"><span class="dot" style="background: var(--human);"></span><strong>Planet(Human)</strong> — 8.0B biological humans</span>
+        <span class="chip"><span class="dot" style="background: var(--ai);"></span><strong>Planet(AI)</strong> — 8.0B embodied humanoid AI robots</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid" aria-label="Simulation experiments">
+        <article class="card">
+          <div class="tag">Experiment 1 &middot; Closed Thermodynamic Box</div>
+          <h2>Closed-System Earth</h2>
+          <p>
+            Finite terrestrial reserves, imperfect Second-Law recycling (&eta;<sub>max</sub> &lt; 1), declining EROI, non-decreasing entropy, biosphere hysteresis, and 12-bloc geopolitics without off-world escape.
+          </p>
+          <div class="stats">
+            <div>
+              <div class="stat-label">Sustainable Survival (1,000 yr)</div>
+              <div class="stat-val"><span class="h-color">H 0.0%</span> &middot; <span class="a-color">AI 0.0%</span></div>
+            </div>
+            <div>
+              <div class="stat-label">Civilizational Collapse</div>
+              <div class="stat-val"><span class="h-color">H 83.2%</span> &middot; <span class="a-color">AI 100.0%</span></div>
+            </div>
+            <div>
+              <div class="stat-label">Biosphere Extinction (&lt; 0.15)</div>
+              <div class="stat-val"><span class="h-color">H 100.0%</span> &middot; <span class="a-color">AI 35.5%</span></div>
+            </div>
+            <div>
+              <div class="stat-label">Median Survival Horizon</div>
+              <div class="stat-val"><span class="h-color">650.5 yr</span> &middot; <span class="a-color">646.5 yr</span></div>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="exp1_closed_system/dashboard.html">Open Dashboard</a>
+            <a class="btn" href="exp1_closed_system/comparative_report.pdf">PDF Report</a>
+            <a class="btn" href="exp1_closed_system/comparative_report.md">Markdown</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="tag">Experiment 2 &middot; Open Solar-System Economy</div>
+          <h2>Open-System Earth</h2>
+          <p>
+            Shared tech-tree thresholds granting both planets material substitution, deep-crust/seawater mining, fusion, lunar/NEA space mining, orbital heat rejection, and ecological restoration.
+          </p>
+          <div class="stats">
+            <div>
+              <div class="stat-label">Sustainable Survival (1,000 yr)</div>
+              <div class="stat-val"><span class="h-color">H 32.2%</span> &middot; <span class="a-color">AI 99.7%</span></div>
+            </div>
+            <div>
+              <div class="stat-label">Civilizational Collapse</div>
+              <div class="stat-val"><span class="h-color">H 67.8%</span> &middot; <span class="a-color">AI 0.0%</span></div>
+            </div>
+            <div>
+              <div class="stat-label">Biosphere Extinction (&lt; 0.15)</div>
+              <div class="stat-val"><span class="h-color">H 100.0%</span> &middot; <span class="a-color">AI 30.5%</span></div>
+            </div>
+            <div>
+              <div class="stat-label">Median Survival Horizon</div>
+              <div class="stat-val"><span class="h-color">589.5 yr</span> &middot; <span class="a-color">1000.0 yr</span></div>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="exp2_open_system/open_dual_earth_dashboard.html">Open Dashboard</a>
+            <a class="btn" href="exp2_open_system/open_comparative_report.pdf">PDF Report</a>
+            <a class="btn" href="exp2_open_system/open_comparative_report.md">Markdown</a>
+          </div>
+        </article>
+      </section>
+
+      <section aria-label="Side-by-side comparison table">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric (N = 1,000 runs/planet)</th>
+                <th>Exp 1: Human</th>
+                <th>Exp 1: AI</th>
+                <th>Exp 2: Human</th>
+                <th>Exp 2: AI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1,000-Yr Sustainable Survival (95% Wilson CI)</td>
+                <td>0.0% [0.0%, 0.4%]</td>
+                <td>0.0% [0.0%, 0.4%]</td>
+                <td><strong>32.2%</strong> [29.4%, 35.2%]</td>
+                <td><strong>99.7%</strong> [99.1%, 99.9%]</td>
+              </tr>
+              <tr>
+                <td>Multiple Major Wars (&ge; 2)</td>
+                <td>98.9% (med 9)</td>
+                <td>85.5% (med 4)</td>
+                <td>99.9% (med 11)</td>
+                <td>97.2% (med 7)</td>
+              </tr>
+              <tr>
+                <td>Nuclear / Radiological / Cyber Escalation</td>
+                <td>30.3%</td>
+                <td>12.6%</td>
+                <td>30.3%</td>
+                <td>33.0%</td>
+              </tr>
+              <tr>
+                <td>Kessler Orbital-Debris Event</td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+                <td>28.6%</td>
+                <td>31.5%</td>
+              </tr>
+              <tr>
+                <td>Median Yr-1000 Biosphere Health <em>B</em></td>
+                <td>0.000</td>
+                <td>0.844</td>
+                <td>0.432</td>
+                <td>0.870</td>
+              </tr>
+              <tr>
+                <td>Median Yr-1000 Development Index <em>D</em></td>
+                <td>0.000</td>
+                <td>0.061</td>
+                <td>2.531</td>
+                <td>4.567</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Pure Python 3.12+ stdlib codebase &middot; Deterministic seeded Monte Carlo &amp; Joe–Kuo QMC Sobol GSA</span>
+      <a href="README.md">View Full README</a>
+    </footer>
+  </div>
+</body>
+</html>

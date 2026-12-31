@@ -1,0 +1,663 @@
+{
+  "metadata": {
+    "method": "Saltelli (2010) S1 + Jansen (1999) ST with Joe-Kuo Sobol QMC and CRN",
+    "n_base_samples": 128,
+    "n_params": 10,
+    "runs_per_planet": 1536,
+    "n_bootstrap": 500,
+    "crn_base_seed": 700000,
+    "runtime_seconds": 303.12
+  },
+  "human": {
+    "survival_horizon": {
+      "variance_Y": 0.069372,
+      "mean_Y": 0.64829,
+      "sum_S1": 0.9477,
+      "sum_ST": 1.3331,
+      "rankings": [
+        {
+          "param": "drift_rate",
+          "S1": 0.4826,
+          "S1_raw": 0.4826,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.951,
+          "ST": 0.7092,
+          "ST_ci_low": 0.5204,
+          "ST_ci_high": 0.9042
+        },
+        {
+          "param": "recycle_tech_rate",
+          "S1": 0.2068,
+          "S1_raw": 0.2068,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.5406,
+          "ST": 0.284,
+          "ST_ci_low": 0.1963,
+          "ST_ci_high": 0.3802
+        },
+        {
+          "param": "climate_sensitivity_ecs",
+          "S1": 0.3128,
+          "S1_raw": 0.3128,
+          "S1_ci_low": 0.0184,
+          "S1_ci_high": 0.5941,
+          "ST": 0.2276,
+          "ST_ci_low": 0.1418,
+          "ST_ci_high": 0.3338
+        },
+        {
+          "param": "lifespan_scale",
+          "S1": 0.0,
+          "S1_raw": -0.0295,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.1701,
+          "ST": 0.0762,
+          "ST_ci_low": 0.0485,
+          "ST_ci_high": 0.1076
+        },
+        {
+          "param": "tech_gain_kappa",
+          "S1": 0.027,
+          "S1_raw": 0.027,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.1384,
+          "ST": 0.0238,
+          "ST_ci_low": 0.0124,
+          "ST_ci_high": 0.0369
+        },
+        {
+          "param": "eroi_alpha_fossil",
+          "S1": 0.0,
+          "S1_raw": -0.0133,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0399,
+          "ST": 0.0067,
+          "ST_ci_low": 0.0011,
+          "ST_ci_high": 0.0162
+        },
+        {
+          "param": "conflict_drift_beta2",
+          "S1": 0.0,
+          "S1_raw": -0.0184,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0102,
+          "ST": 0.0023,
+          "ST_ci_low": 0.0001,
+          "ST_ci_high": 0.0069
+        },
+        {
+          "param": "conflict_climate_beta3",
+          "S1": 0.0015,
+          "S1_raw": 0.0015,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0218,
+          "ST": 0.0018,
+          "ST_ci_low": 0.0003,
+          "ST_ci_high": 0.004
+        },
+        {
+          "param": "eroi_alpha_mineral",
+          "S1": 0.0,
+          "S1_raw": -0.0138,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0057,
+          "ST": 0.001,
+          "ST_ci_low": 0.0001,
+          "ST_ci_high": 0.0023
+        },
+        {
+          "param": "conflict_scarcity_beta1",
+          "S1": 0.0,
+          "S1_raw": -0.008,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0027,
+          "ST": 0.0005,
+          "ST_ci_low": 0.0001,
+          "ST_ci_high": 0.001
+        }
+      ]
+    },
+    "D_1000": {
+      "variance_Y": 7.7e-05,
+      "mean_Y": 0.00084,
+      "sum_S1": 0.0,
+      "sum_ST": 4.0868,
+      "rankings": [
+        {
+          "param": "lifespan_scale",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 1.0052,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.0182
+        },
+        {
+          "param": "recycle_tech_rate",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.8542,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.2
+        },
+        {
+          "param": "tech_gain_kappa",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.76,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.0094
+        },
+        {
+          "param": "climate_sensitivity_ecs",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.7524,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.0039
+        },
+        {
+          "param": "conflict_climate_beta3",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.3226,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.2
+        },
+        {
+          "param": "conflict_scarcity_beta1",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.2927,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.2
+        },
+        {
+          "param": "eroi_alpha_fossil",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.0695,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.6695
+        },
+        {
+          "param": "drift_rate",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.0302,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.0039
+        },
+        {
+          "param": "eroi_alpha_mineral",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.0,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0
+        },
+        {
+          "param": "conflict_drift_beta2",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.0,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0
+        }
+      ]
+    },
+    "B_1000": {
+      "variance_Y": 3e-06,
+      "mean_Y": 0.00011,
+      "sum_S1": 0.0,
+      "sum_ST": 4.4526,
+      "rankings": [
+        {
+          "param": "lifespan_scale",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 1.0004,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.0091
+        },
+        {
+          "param": "climate_sensitivity_ecs",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.9992,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.2
+        },
+        {
+          "param": "recycle_tech_rate",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.9987,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.2
+        },
+        {
+          "param": "tech_gain_kappa",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.9984,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.0079
+        },
+        {
+          "param": "eroi_alpha_fossil",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.3583,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.2
+        },
+        {
+          "param": "conflict_climate_beta3",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.0928,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.2
+        },
+        {
+          "param": "conflict_scarcity_beta1",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.0041,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.2
+        },
+        {
+          "param": "eroi_alpha_mineral",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.0007,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0007
+        },
+        {
+          "param": "conflict_drift_beta2",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.0,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0
+        },
+        {
+          "param": "drift_rate",
+          "S1": 0.0,
+          "S1_raw": 0.0,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0,
+          "ST": 0.0,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 1.0039
+        }
+      ]
+    }
+  },
+  "ai": {
+    "survival_horizon": {
+      "variance_Y": 0.026985,
+      "mean_Y": 0.65797,
+      "sum_S1": 0.9984,
+      "sum_ST": 1.0856,
+      "rankings": [
+        {
+          "param": "drift_rate",
+          "S1": 0.4431,
+          "S1_raw": 0.4431,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 1.1969,
+          "ST": 0.5828,
+          "ST_ci_low": 0.4729,
+          "ST_ci_high": 0.7176
+        },
+        {
+          "param": "recycle_tech_rate",
+          "S1": 0.2933,
+          "S1_raw": 0.2933,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.8744,
+          "ST": 0.2609,
+          "ST_ci_low": 0.1924,
+          "ST_ci_high": 0.3442
+        },
+        {
+          "param": "tech_gain_kappa",
+          "S1": 0.1953,
+          "S1_raw": 0.1953,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.6362,
+          "ST": 0.1949,
+          "ST_ci_low": 0.1402,
+          "ST_ci_high": 0.2557
+        },
+        {
+          "param": "lifespan_scale",
+          "S1": 0.0428,
+          "S1_raw": 0.0428,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.2651,
+          "ST": 0.0417,
+          "ST_ci_low": 0.031,
+          "ST_ci_high": 0.0536
+        },
+        {
+          "param": "climate_sensitivity_ecs",
+          "S1": 0.0093,
+          "S1_raw": 0.0093,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.072,
+          "ST": 0.004,
+          "ST_ci_low": 0.0024,
+          "ST_ci_high": 0.0065
+        },
+        {
+          "param": "eroi_alpha_fossil",
+          "S1": 0.0143,
+          "S1_raw": 0.0143,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0427,
+          "ST": 0.0007,
+          "ST_ci_low": 0.0001,
+          "ST_ci_high": 0.0021
+        },
+        {
+          "param": "conflict_drift_beta2",
+          "S1": 0.0026,
+          "S1_raw": 0.0026,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0228,
+          "ST": 0.0004,
+          "ST_ci_low": 0.0002,
+          "ST_ci_high": 0.0007
+        },
+        {
+          "param": "conflict_scarcity_beta1",
+          "S1": 0.0,
+          "S1_raw": -0.0004,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0076,
+          "ST": 0.0001,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0001
+        },
+        {
+          "param": "conflict_climate_beta3",
+          "S1": 0.0,
+          "S1_raw": -0.0025,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0065,
+          "ST": 0.0001,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0002
+        },
+        {
+          "param": "eroi_alpha_mineral",
+          "S1": 0.0006,
+          "S1_raw": 0.0006,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0022,
+          "ST": 0.0,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0
+        }
+      ]
+    },
+    "D_1000": {
+      "variance_Y": 0.064856,
+      "mean_Y": 0.23517,
+      "sum_S1": 0.6429,
+      "sum_ST": 1.4674,
+      "rankings": [
+        {
+          "param": "drift_rate",
+          "S1": 0.4498,
+          "S1_raw": 0.4498,
+          "S1_ci_low": 0.2285,
+          "S1_ci_high": 0.6952,
+          "ST": 0.7602,
+          "ST_ci_low": 0.5586,
+          "ST_ci_high": 0.9947
+        },
+        {
+          "param": "tech_gain_kappa",
+          "S1": 0.0651,
+          "S1_raw": 0.0651,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.1924,
+          "ST": 0.3281,
+          "ST_ci_low": 0.209,
+          "ST_ci_high": 0.4506
+        },
+        {
+          "param": "recycle_tech_rate",
+          "S1": 0.0732,
+          "S1_raw": 0.0732,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.2342,
+          "ST": 0.2024,
+          "ST_ci_low": 0.1446,
+          "ST_ci_high": 0.2722
+        },
+        {
+          "param": "lifespan_scale",
+          "S1": 0.0648,
+          "S1_raw": 0.0648,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.1908,
+          "ST": 0.1574,
+          "ST_ci_low": 0.0982,
+          "ST_ci_high": 0.2226
+        },
+        {
+          "param": "climate_sensitivity_ecs",
+          "S1": 0.0,
+          "S1_raw": -0.017,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0011,
+          "ST": 0.0108,
+          "ST_ci_low": 0.0022,
+          "ST_ci_high": 0.0259
+        },
+        {
+          "param": "eroi_alpha_fossil",
+          "S1": 0.0036,
+          "S1_raw": 0.0036,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0105,
+          "ST": 0.0067,
+          "ST_ci_low": 0.0002,
+          "ST_ci_high": 0.0201
+        },
+        {
+          "param": "conflict_drift_beta2",
+          "S1": 0.003,
+          "S1_raw": 0.003,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0111,
+          "ST": 0.001,
+          "ST_ci_low": 0.0004,
+          "ST_ci_high": 0.0019
+        },
+        {
+          "param": "eroi_alpha_mineral",
+          "S1": 0.0023,
+          "S1_raw": 0.0023,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0071,
+          "ST": 0.0005,
+          "ST_ci_low": 0.0001,
+          "ST_ci_high": 0.0012
+        },
+        {
+          "param": "conflict_scarcity_beta1",
+          "S1": 0.0,
+          "S1_raw": -0.0005,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0019,
+          "ST": 0.0002,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0004
+        },
+        {
+          "param": "conflict_climate_beta3",
+          "S1": 0.0,
+          "S1_raw": -0.0014,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0012,
+          "ST": 0.0001,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0002
+        }
+      ]
+    },
+    "B_1000": {
+      "variance_Y": 0.145664,
+      "mean_Y": 0.59277,
+      "sum_S1": 0.4782,
+      "sum_ST": 1.2235,
+      "rankings": [
+        {
+          "param": "drift_rate",
+          "S1": 0.6482,
+          "S1_raw": 0.6482,
+          "S1_ci_low": 0.2768,
+          "S1_ci_high": 1.0307,
+          "ST": 0.8974,
+          "ST_ci_low": 0.706,
+          "ST_ci_high": 1.1007
+        },
+        {
+          "param": "recycle_tech_rate",
+          "S1": 0.0,
+          "S1_raw": -0.0748,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.141,
+          "ST": 0.1442,
+          "ST_ci_low": 0.0632,
+          "ST_ci_high": 0.2462
+        },
+        {
+          "param": "tech_gain_kappa",
+          "S1": 0.0,
+          "S1_raw": -0.0187,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.1641,
+          "ST": 0.1279,
+          "ST_ci_low": 0.0521,
+          "ST_ci_high": 0.2166
+        },
+        {
+          "param": "climate_sensitivity_ecs",
+          "S1": 0.0,
+          "S1_raw": -0.0645,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0636,
+          "ST": 0.0495,
+          "ST_ci_low": 0.0047,
+          "ST_ci_high": 0.1069
+        },
+        {
+          "param": "lifespan_scale",
+          "S1": 0.0,
+          "S1_raw": -0.0102,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0152,
+          "ST": 0.0032,
+          "ST_ci_low": 0.001,
+          "ST_ci_high": 0.0061
+        },
+        {
+          "param": "conflict_drift_beta2",
+          "S1": 0.0,
+          "S1_raw": -0.0083,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0009,
+          "ST": 0.0008,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0023
+        },
+        {
+          "param": "conflict_scarcity_beta1",
+          "S1": 0.0065,
+          "S1_raw": 0.0065,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0195,
+          "ST": 0.0005,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0016
+        },
+        {
+          "param": "eroi_alpha_fossil",
+          "S1": 0.0,
+          "S1_raw": -0.0005,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0008,
+          "ST": 0.0,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0
+        },
+        {
+          "param": "eroi_alpha_mineral",
+          "S1": 0.0001,
+          "S1_raw": 0.0001,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0012,
+          "ST": 0.0,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0
+        },
+        {
+          "param": "conflict_climate_beta3",
+          "S1": 0.0004,
+          "S1_raw": 0.0004,
+          "S1_ci_low": 0.0,
+          "S1_ci_high": 0.0011,
+          "ST": 0.0,
+          "ST_ci_low": 0.0,
+          "ST_ci_high": 0.0
+        }
+      ]
+    }
+  }
+}

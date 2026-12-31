@@ -1,0 +1,8 @@
+# Pure Python 3.12+ standard library — no external PyPI dependencies required.
+#
+# Both exp1_closed_system/ and exp2_open_system/ import only stdlib modules:
+#   __future__, concurrent.futures, dataclasses, json, math, os, pathlib,
+#   random, statistics, subprocess, sys, time, typing
+#
+# Optional system dependency (only for headless PDF export in generate_report.py):
+#   google-chrome or chromium

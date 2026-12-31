@@ -1,0 +1,81 @@
+{
+  "lhs_seed": 20260401,
+  "n_runs_per_planet": 1000,
+  "n_years": 1000,
+  "param_names": [
+    "eroi_alpha_fossil",
+    "eroi_alpha_mineral",
+    "climate_sensitivity_ecs",
+    "recycle_tech_rate",
+    "lifespan_scale",
+    "conflict_scarcity_beta1",
+    "conflict_drift_beta2",
+    "conflict_climate_beta3",
+    "tech_gain_kappa",
+    "drift_rate"
+  ],
+  "human_seed_base": 100000,
+  "ai_seed_base": 200000,
+  "sample_params_first5": [
+    {
+      "eroi_alpha_fossil": 0.529687,
+      "eroi_alpha_mineral": 0.575841,
+      "climate_sensitivity_ecs": 0.171587,
+      "recycle_tech_rate": 0.987857,
+      "lifespan_scale": 0.68621,
+      "conflict_scarcity_beta1": 0.637003,
+      "conflict_drift_beta2": 0.37877,
+      "conflict_climate_beta3": 0.97094,
+      "tech_gain_kappa": 0.10535,
+      "drift_rate": 0.763077
+    },
+    {
+      "eroi_alpha_fossil": 0.932485,
+      "eroi_alpha_mineral": 0.619218,
+      "climate_sensitivity_ecs": 0.210062,
+      "recycle_tech_rate": 0.558188,
+      "lifespan_scale": 0.694938,
+      "conflict_scarcity_beta1": 0.64926,
+      "conflict_drift_beta2": 0.724307,
+      "conflict_climate_beta3": 0.293671,
+      "tech_gain_kappa": 0.414752,
+      "drift_rate": 0.078021
+    },
+    {
+      "eroi_alpha_fossil": 0.906666,
+      "eroi_alpha_mineral": 0.301042,
+      "climate_sensitivity_ecs": 0.665264,
+      "recycle_tech_rate": 0.045976,
+      "lifespan_scale": 0.31124,
+      "conflict_scarcity_beta1": 0.430261,
+      "conflict_drift_beta2": 0.720386,
+      "conflict_climate_beta3": 0.598906,
+      "tech_gain_kappa": 0.14707,
+      "drift_rate": 0.855485
+    },
+    {
+      "eroi_alpha_fossil": 0.436208,
+      "eroi_alpha_mineral": 0.52067,
+      "climate_sensitivity_ecs": 0.498821,
+      "recycle_tech_rate": 0.940179,
+      "lifespan_scale": 0.152835,
+      "conflict_scarcity_beta1": 0.486013,
+      "conflict_drift_beta2": 0.336018,
+      "conflict_climate_beta3": 0.7373,
+      "tech_gain_kappa": 0.614164,
+      "drift_rate": 0.654673
+    },
+    {
+      "eroi_alpha_fossil": 0.03137,
+      "eroi_alpha_mineral": 0.569362,
+      "climate_sensitivity_ecs": 0.109474,
+      "recycle_tech_rate": 0.450137,
+      "lifespan_scale": 0.07128,
+      "conflict_scarcity_beta1": 0.563976,
+      "conflict_drift_beta2": 0.725043,
+      "conflict_climate_beta3": 0.447569,
+      "tech_gain_kappa": 0.692159,
+      "drift_rate": 0.209232
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "lhs_seed": 20260402,
+  "n_runs_per_planet": 1000,
+  "n_years": 1000,
+  "series_stride": 5,
+  "human_seed_base": 300000,
+  "ai_seed_base": 400000,
+  "param_names": [
+    "eroi_alpha_fossil",
+    "eroi_alpha_mineral",
+    "climate_sensitivity_ecs",
+    "recycle_tech_rate",
+    "lifespan_scale",
+    "tech_gain_kappa",
+    "drift_rate",
+    "space_cost_barrier",
+    "conflict_scarcity_beta1",
+    "conflict_drift_beta2"
+  ],
+  "param_bounds": {
+    "eroi_alpha_fossil": [
+      0.55,
+      1.35
+    ],
+    "eroi_alpha_mineral": [
+      0.35,
+      1.05
+    ],
+    "climate_sensitivity_ecs": [
+      2.2,
+      4.5
+    ],
+    "recycle_tech_rate": [
+      0.015,
+      0.055
+    ],
+    "lifespan_scale": [
+      0.75,
+      1.25
+    ],
+    "tech_gain_kappa": [
+      0.0,
+      1.0
+    ],
+    "drift_rate": [
+      0.0,
+      1.0
+    ],
+    "space_cost_barrier": [
+      0.6,
+      1.6
+    ],
+    "conflict_scarcity_beta1": [
+      0.9,
+      2.6
+    ],
+    "conflict_drift_beta2": [
+      0.9,
+      2.5
+    ]
+  },
+  "n_workers": 4,
+  "milestone_thresholds": {
+    "A_sub": 1.75,
+    "A_unconv": 2.4,
+    "A_fus": 3.2,
+    "A_space": 4.2,
+    "A_rad": 5.5,
+    "A_eco": 6.5
+  },
+  "sample_lhs_first_3": [
+    [
+      0.950286,
+      0.422848,
+      0.876554,
+      0.302663,
+      0.976473,
+      0.685873,
+      0.05135,
+      0.862767,
+      0.066179,
+      0.018878
+    ],
+    [
+      0.6174,
+      0.276234,
+      0.178534,
+      0.451827,
+      0.406322,
+      0.94621,
+      0.048875,
+      0.018091,
+      0.466052,
+      0.5322
+    ],
+    [
+      0.765851,
+      0.314553,
+      0.593174,
+      0.101405,
+      0.181492,
+      0.93441,
+      0.887222,
+      0.404903,
+      0.718194,
+      0.188603
+    ]
+  ]
+}
