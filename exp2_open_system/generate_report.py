@@ -7,6 +7,7 @@ Strict 1-to-1 comparison: Planet(Human) vs. Planet(AI) only.
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 from pathlib import Path
 from typing import Dict, List
@@ -383,19 +384,38 @@ def main() -> None:
     print(f"[SAVED] {html_path} ({html_path.stat().st_size:,} bytes)")
 
     pdf_path = base_dir / "open_comparative_report.pdf"
-    cmd = [
-        "/usr/bin/google-chrome",
+    chrome_bin = (
+        shutil.which("google-chrome")
+        or shutil.which("chromium")
+        or shutil.which("chromium-browser")
+    )
+    if not chrome_bin:
+        print("[WARN] Headless Chrome/Chromium not found on PATH; skipping PDF export.")
+        return
+
+    base_flags = [
+        chrome_bin,
         "--headless=new",
         "--disable-gpu",
-        "--no-sandbox",
-        f"--print-to-pdf={pdf_path}",
+        "--disable-extensions",
+        "--disable-background-networking",
+        "--disable-sync",
+        f"--print-to-pdf={pdf_path.resolve()}",
         "--print-to-pdf-no-header",
-        f"file://{html_path}",
+        html_path.resolve().as_uri(),
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True)
-    if res.returncode != 0 or not pdf_path.exists():
+    res = subprocess.run(base_flags, capture_output=True, text=True, check=False, timeout=60)
+    if res.returncode != 0 or not pdf_path.exists() or pdf_path.stat().st_size < 10000:
+        res = subprocess.run(
+            [*base_flags[:2], "--no-sandbox", *base_flags[2:]],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=60,
+        )
+    if res.returncode != 0 or not pdf_path.exists() or pdf_path.stat().st_size < 10000:
         raise RuntimeError(f"PDF export failed ({res.returncode}): {res.stderr}")
-    print(f"[SAVED] {pdf_path} ({pdf_path.stat().st_size:,} bytes)")
+    print(f"[SAVED] {pdf_path.name} ({pdf_path.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":

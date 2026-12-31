@@ -16,6 +16,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
   <title>1,000-Year Open-System Dual-Earth Simulation: Planet(Human) vs. Planet(AI)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -381,6 +383,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     function cssVar(name) {
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
     }
 
     function fmtVal(v, digits) {
@@ -866,7 +872,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
       ranks.forEach((r, i) => {
         const y0 = pT + i * rowH;
-        svg += `<text x="${pL - 8}" y="${y0 + 19}" fill="${cFg}" text-anchor="end">${PARAM_LABELS[r.param] || r.param}</text>`;
+        svg += `<text x="${pL - 8}" y="${y0 + 19}" fill="${cFg}" text-anchor="end">${escHtml(PARAM_LABELS[r.param] || r.param)}</text>`;
         svg += `<rect x="${pL}" y="${y0 + 6}" width="${Math.max(0, sx(r.ST) - pL)}" height="18" fill="${col}" fill-opacity="0.32" rx="2"/>`;
         svg += `<rect x="${pL}" y="${y0 + 10}" width="${Math.max(0, sx(r.S1) - pL)}" height="10" fill="${col}" rx="2"/>`;
         svg += `<line x1="${sx(r.ST_ci_low)}" y1="${y0 + 15}" x2="${sx(r.ST_ci_high)}" y2="${y0 + 15}" stroke="${cFg}" stroke-width="1.3"/>`;
@@ -904,7 +910,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           ${ordered.map(p => {
             const rh = mapH[p], ra = mapA[p];
             return `<tr>
-              <td class="py-2 pr-3 font-sans font-medium">${PARAM_LABELS[p]}</td>
+              <td class="py-2 pr-3 font-sans font-medium">${escHtml(PARAM_LABELS[p] || p)}</td>
               <td class="py-2 px-3">${rh.S1.toFixed(3)}</td>
               <td class="py-2 px-3">${rh.ST.toFixed(3)} <span class="text-[var(--muted-foreground)]">[${rh.ST_ci_low.toFixed(2)}, ${rh.ST_ci_high.toFixed(2)}]</span></td>
               <td class="py-2 px-3">${ra.S1.toFixed(3)}</td>
@@ -987,10 +993,22 @@ def make_compact(dash: dict, stride_pts: int = 5) -> dict:
     }
 
 
+def _safe_json_for_script(obj_or_raw: object) -> str:
+    """Validate JSON structure and escape script-closing/comment sequences against XSS."""
+    parsed = json.loads(obj_or_raw) if isinstance(obj_or_raw, str) else obj_or_raw
+    serialized = json.dumps(parsed, separators=(",", ":"))
+    return (
+        serialized.replace("</", "<\\/")
+        .replace("<!--", "<\\!--")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
 def main() -> None:
     base_dir = Path(__file__).parent
     data_text = (base_dir / "results" / "dashboard_data.json").read_text(encoding="utf-8")
-    html = HTML_TEMPLATE.replace("__DASHBOARD_JSON__", data_text)
+    html = HTML_TEMPLATE.replace("__DASHBOARD_JSON__", _safe_json_for_script(data_text))
     out_ws = base_dir / "open_dual_earth_dashboard.html"
     out_ws.write_text(html, encoding="utf-8")
     print(f"[SAVED] {out_ws} ({out_ws.stat().st_size:,} bytes)")
@@ -999,7 +1017,7 @@ def main() -> None:
         compact_out = Path(sys.argv[1])
         compact_out.parent.mkdir(parents=True, exist_ok=True)
         compact = make_compact(json.loads(data_text), stride_pts=5)
-        compact_html = HTML_TEMPLATE.replace("__DASHBOARD_JSON__", json.dumps(compact, separators=(",", ":")))
+        compact_html = HTML_TEMPLATE.replace("__DASHBOARD_JSON__", _safe_json_for_script(compact))
         compact_out.write_text(compact_html, encoding="utf-8")
         print(f"[SAVED COMPACT HTML] {compact_out} ({compact_out.stat().st_size:,} bytes)")
 

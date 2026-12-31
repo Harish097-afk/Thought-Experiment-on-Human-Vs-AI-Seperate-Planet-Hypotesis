@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import shutil
 import subprocess
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -520,20 +521,41 @@ def main() -> None:
     pdf_path = base_dir / "comparative_report.pdf"
     print_html_path.write_text(html_print, encoding="utf-8")
 
-    # Render PDF via headless Chrome
-    cmd = [
-        "/usr/bin/google-chrome",
-        "--headless",
+    print(f"[SAVED] comparative_report.md ({(base_dir/'comparative_report.md').stat().st_size:,} bytes)")
+
+    # Render PDF via headless Chrome/Chromium if available
+    chrome_bin = (
+        shutil.which("google-chrome")
+        or shutil.which("chromium")
+        or shutil.which("chromium-browser")
+    )
+    if not chrome_bin:
+        print("[WARN] Headless Chrome/Chromium not found on PATH; skipping PDF export.")
+        return
+
+    base_flags = [
+        chrome_bin,
+        "--headless=new",
         "--disable-gpu",
-        "--no-sandbox",
-        f"--print-to-pdf={pdf_path}",
+        "--disable-extensions",
+        "--disable-background-networking",
+        "--disable-sync",
+        f"--print-to-pdf={pdf_path.resolve()}",
         "--no-pdf-header-footer",
-        f"file://{print_html_path}",
+        print_html_path.resolve().as_uri(),
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    res = subprocess.run(base_flags, capture_output=True, text=True, check=False, timeout=60)
+    if res.returncode != 0 or not pdf_path.exists() or pdf_path.stat().st_size < 10000:
+        # Fallback for container/VM environments without user-namespace sandboxing
+        res = subprocess.run(
+            [*base_flags[:2], "--no-sandbox", *base_flags[2:]],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=60,
+        )
     if res.returncode != 0 or not pdf_path.exists() or pdf_path.stat().st_size < 10000:
         raise RuntimeError(f"PDF export failed (rc={res.returncode}): {res.stderr}")
-    print(f"[SAVED] comparative_report.md ({(base_dir/'comparative_report.md').stat().st_size:,} bytes)")
     print(f"[SAVED] comparative_report.pdf ({pdf_path.stat().st_size:,} bytes)")
 
 
